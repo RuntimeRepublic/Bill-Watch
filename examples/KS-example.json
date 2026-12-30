@@ -1,0 +1,74 @@
+{
+  "format": "bill-card/1",
+  "level": "state",
+  "jurisdiction": "KS",
+  "session": "2027-2028",
+  "bill": "HB 0000",
+  "title": {
+    "value": "EXAMPLE, not a real bill",
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "sponsors": {
+    "value": ["Example Sponsor"],
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "committee": {
+    "value": "Example Committee",
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "summary": {
+    "value": "This card is an example and does not describe a real Kansas bill. It shows the bill-card/1 fields, official source links, and a watch-only triage.",
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "laws_changed": {
+    "value": [],
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "fiscal_note": {
+    "value": "EXAMPLE: no fiscal note. This is not a real bill.",
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "money": {
+    "raises": false,
+    "spends": false,
+    "pledges": false,
+    "exempts": false,
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "new_power": {
+    "value": false,
+    "source": "https://kslegislature.gov/bills/"
+  },
+  "dates": [
+    {
+      "event": "example only",
+      "date": "2027-01-11",
+      "source": "https://kslegislature.gov/bills/"
+    }
+  ],
+  "versions": [
+    {
+      "name": "EXAMPLE, not a real bill",
+      "url": "https://kslegislature.gov/bills/",
+      "source": "https://kslegislature.gov/bills/"
+    }
+  ],
+  "votes": [],
+  "unverified": [],
+  "agcl_check": [
+    {
+      "question": "Does this example bill create authority that expires?",
+      "control": "00A",
+      "result": "UNVERIFIED",
+      "bill_section": "n/a",
+      "note": "EXAMPLE, not a real bill. No bill text to judge."
+    }
+  ],
+  "triage": "watch only",
+  "by": "Example (AI: Example)",
+  "review": {
+    "level": 1,
+    "verifier": "",
+    "notes": "EXAMPLE, not a real bill. Not reviewed."
+  }
+}

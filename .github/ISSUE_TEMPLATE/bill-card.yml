@@ -1,0 +1,62 @@
+name: Bill card
+description: Submit one bill-card/1 JSON for a second-person check.
+title: "Bill card: BILL"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One bill per issue. Call signs only. No home addresses or personal data. Never copy letters.
+        Official sources only. A second person with a different AI verifies the card.
+  - type: input
+    id: bill
+    attributes:
+      label: Bill
+      description: Display number, for example HB 2001, SB 1, or H.R. 25.
+      placeholder: HB 2001
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Paste JSON
+      description: The bill-card/1 JSON from your AI.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: callsign
+    attributes:
+      label: Call sign
+      description: Call sign only. Do not use a home address or other personal data.
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI used
+      options:
+        - Claude
+        - Grok
+        - ChatGPT
+        - Copilot
+        - Gemini
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I used call signs only.
+          required: true
+        - label: I included no home addresses or personal data.
+          required: true
+        - label: This is one issue per letter (one bill card).
+          required: true
+        - label: I never copied letters or another volunteer's card.
+          required: true
+        - label: Every fact cites an official source, or the field is listed in unverified.
+          required: true
+        - label: I understand a second person with a different AI must verify this card.
+          required: true

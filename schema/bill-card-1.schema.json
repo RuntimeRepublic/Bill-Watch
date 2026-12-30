@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RuntimeRepublic/Bill-Watch/schema/bill-card-1.schema.json",
+  "title": "Bill card, version 1",
+  "description": "One Kansas or federal bill, with neutral facts, official sources, and an AGCL check. Bill-Watch bill-card/1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "level",
+    "jurisdiction",
+    "session",
+    "bill",
+    "title",
+    "sponsors",
+    "committee",
+    "summary",
+    "laws_changed",
+    "fiscal_note",
+    "money",
+    "new_power",
+    "dates",
+    "versions",
+    "votes",
+    "unverified",
+    "agcl_check",
+    "triage",
+    "by",
+    "review"
+  ],
+  "properties": {
+    "format": { "const": "bill-card/1" },
+    "level": { "enum": ["state", "federal"] },
+    "jurisdiction": { "enum": ["KS", "US"] },
+    "session": { "enum": ["2027-2028", "120th"] },
+    "bill": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display number, for example HB 2001, SB 1, or H.R. 25."
+    },
+    "title": { "$ref": "#/$defs/sourcedString" },
+    "sponsors": { "$ref": "#/$defs/sourcedStringList" },
+    "committee": { "$ref": "#/$defs/sourcedString" },
+    "summary": { "$ref": "#/$defs/sourcedString" },
+    "laws_changed": { "$ref": "#/$defs/sourcedStringList" },
+    "fiscal_note": { "$ref": "#/$defs/sourcedString" },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raises", "spends", "pledges", "exempts", "source"],
+      "properties": {
+        "raises": { "type": "boolean" },
+        "spends": { "type": "boolean" },
+        "pledges": { "type": "boolean" },
+        "exempts": { "type": "boolean" },
+        "source": { "$ref": "#/$defs/officialUrl" }
+      }
+    },
+    "new_power": { "$ref": "#/$defs/sourcedBoolean" },
+    "dates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event", "date", "source"],
+        "properties": {
+          "event": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "source": { "$ref": "#/$defs/officialUrl" }
+        }
+      }
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "url", "source"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "$ref": "#/$defs/officialUrl" },
+          "source": { "$ref": "#/$defs/officialUrl" }
+        }
+      }
+    },
+    "votes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chamber", "date", "yea", "nay", "url", "source"],
+        "properties": {
+          "chamber": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "yea": { "type": "integer", "minimum": 0 },
+          "nay": { "type": "integer", "minimum": 0 },
+          "url": { "$ref": "#/$defs/officialUrl" },
+          "source": { "$ref": "#/$defs/officialUrl" }
+        }
+      }
+    },
+    "unverified": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "agcl_check": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "control", "result", "bill_section", "note"],
+        "properties": {
+          "question": { "type": "string", "minLength": 1 },
+          "control": { "type": "string", "minLength": 1 },
+          "result": { "enum": ["PASS", "PARTIAL", "FAIL", "UNVERIFIED"] },
+          "bill_section": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "triage": { "enum": ["watch only", "full check"] },
+    "by": {
+      "type": "string",
+      "pattern": "^.+ \\(AI: .+\\)$",
+      "description": "Call sign and AI used, for example Longbow (AI: Grok)."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "verifier", "notes"],
+      "properties": {
+        "level": { "enum": [1, 2] },
+        "verifier": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "officialUrl": {
+      "type": "string",
+      "pattern": "^https://([^/]+\\.)?(kslegislature\\.gov|congress\\.gov|govinfo\\.gov)(/|$)"
+    },
+    "sourcedString": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source"],
+      "properties": {
+        "value": { "type": "string" },
+        "source": { "$ref": "#/$defs/officialUrl" }
+      }
+    },
+    "sourcedStringList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source"],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source": { "$ref": "#/$defs/officialUrl" }
+      }
+    },
+    "sourcedBoolean": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source"],
+      "properties": {
+        "value": { "type": "boolean" },
+        "source": { "$ref": "#/$defs/officialUrl" }
+      }
+    }
+  }
+}
