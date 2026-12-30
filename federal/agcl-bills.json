@@ -1,0 +1,13 @@
+[
+  {
+    "name": "FairTax Act",
+    "lineage": [
+      {
+        "congress": 119,
+        "bill": "H.R. 25",
+        "status": "died 2027-01-03"
+      }
+    ],
+    "note": "add 120th number by PR when filed"
+  }
+]
